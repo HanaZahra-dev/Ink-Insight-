@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ink &amp; Insight</title>
+<meta name="claude:search" content="Ink &amp; Insight is a writer’s portfolio laid out like a printed front page. A large lead story headline, a ruled index of articles, topic filters, an About page and an email contact. Navy ink and red on pale paper with a dark mode. Also known as a journalism portfolio or news writing samples site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#f5f6fa;--ink:#14264f;--text:#1f2842;--muted:#5a6380;--rule:#cdd2e1;--red:#b3151c;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1528;--ink:#e9edf9;--text:#d6dcee;--muted:#9aa4c4;--rule:#2b3560;--red:#ff7a80}}
+:root[data-theme="dark"]{--paper:#0e1528;--ink:#e9edf9;--text:#d6dcee;--muted:#9aa4c4;--rule:#2b3560;--red:#ff7a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:18px/1.65 var(--serif)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:500;margin:0;letter-spacing:-.015em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+header{border-bottom:3px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:28px;padding:18px 28px;flex-wrap:wrap}
+.logo{font:600 30px var(--serif);color:var(--ink);letter-spacing:-.03em;margin-right:auto}
+.logo i{color:var(--red);font-style:normal}
+nav{display:flex;gap:26px;font:500 15px var(--sans)}
+nav a{padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--rule)}nav a.on{border-color:var(--red);color:var(--ink)}
+.search input{font:15px var(--sans);width:170px;background:none;border:0;border-bottom:1px solid var(--rule);padding:5px 0;color:var(--text);outline-offset:4px}
+.tg{position:relative;width:58px;height:30px;border-radius:30px;border:1px solid var(--rule);background:none;padding:0 8px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);flex:none}
+.tg:hover{border-color:var(--ink)}
+.tg:before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform .25s}
+.tg[aria-checked="true"]:before{transform:translateX(28px)}
+.tg svg{width:14px;height:14px;position:relative;z-index:1;transition:color .25s}
+.tg[aria-checked="false"] .sun,.tg[aria-checked="true"] .moon{color:var(--paper)}
+.cat{font:600 13px var(--sans);color:var(--red)}
+.t{font:14px var(--sans);color:var(--muted);text-align:right}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;padding:60px 0 52px;border-bottom:1px solid var(--rule)}
+.lead .mark{display:block;width:64px;height:8px;background:var(--red);margin-bottom:26px}
+.lead h1{font-size:clamp(34px,5.6vw,70px);line-height:1.04;letter-spacing:-.03em;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.lead .deck{font-size:21px;line-height:1.55;margin:24px 0;max-width:36em}
+.by{font:15px var(--sans);color:var(--muted)}
+.go{display:inline-block;margin-top:22px;font:600 16px var(--sans);color:var(--ink);border-bottom:2px solid var(--red);padding-bottom:2px}
+.go:hover{color:var(--red)}
+.also{border-left:1px solid var(--rule);padding-left:28px;align-self:start}
+.also h2{font:600 14px var(--sans);color:var(--muted);margin-bottom:6px;letter-spacing:0}
+.also a{display:block;padding:18px 0;border-top:1px solid var(--rule)}
+.also a:first-of-type{border-top:0}
+.also h3{font-size:22px;line-height:1.2;margin-top:6px}
+.also a:hover h3,.row:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+section.blk{padding:52px 0 8px}
+.blk>h2,.page>h1{font-size:34px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:28px;align-items:baseline;padding:24px 0;border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row h3{font-size:27px;line-height:1.2}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.topics button,.chip{font:500 15px var(--sans);background:none;border:1px solid var(--rule);border-radius:2px;padding:8px 16px}
+.topics button small{color:var(--muted);margin-left:8px;font-size:13px}
+.topics button:hover,.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.about-band{display:grid;grid-template-columns:1fr 2fr;gap:56px;padding:52px 0;margin-top:44px;border-top:1px solid var(--rule)}
+.about-band h2{font-size:34px}.about-band p{margin:0 0 14px;max-width:34em}
+.more{font:600 16px var(--sans);color:var(--red);border-bottom:2px solid currentColor}
+.contact{background:var(--ink);color:var(--paper);padding:52px 0;margin-top:20px}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between}
+.contact h2{color:var(--paper);font-size:30px}
+.contact a{font:500 clamp(24px,4vw,40px) var(--serif);border-bottom:2px solid var(--red);word-break:break-all}
+.contact a:hover{border-color:var(--paper)}
+.page{padding:52px 0}
+.empty{padding:40px 0;color:var(--muted)}
+.art{max-width:40rem;margin:0 auto;padding:48px 0 24px}
+.back{background:none;border:0;padding:0;font:600 15px var(--sans);color:var(--red)}
+.art h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:22px 0 16px}
+.art .by{padding:16px 0;border-bottom:1px solid var(--rule);margin-bottom:34px}
+.art p{font-size:19.5px;line-height:1.75;margin:0 0 20px}
+.art h2{font-size:28px;margin:40px 0 12px}
+.src{border-top:1px solid var(--rule);margin-top:40px;padding-top:16px;font:14px/1.6 var(--sans);color:var(--muted)}
+.src b{color:var(--ink)}.src ul{padding-left:18px}
+footer{border-top:3px solid var(--ink);margin-top:0}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding:22px 28px;font:14px var(--sans);color:var(--muted)}
+.foot .logo{font-size:22px;margin-right:auto}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:860px){.lead{grid-template-columns:1fr;gap:32px}.also{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:20px}.about-band{grid-template-columns:1fr;gap:16px}}
+@media(max-width:640px){body{font-size:17px}.wrap{padding:0 18px}.bar{padding:14px 18px;gap:14px}.row{grid-template-columns:1fr;gap:6px}.row .t{text-align:left}.row h3{font-size:23px}.search input{width:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#home">Ink &amp; Insight</a>
+<nav id="nav"><a href="#home" data-v="home">Home</a><a href="#articles" data-v="articles">Articles</a><a href="#about" data-v="about">About</a></nav>
+<label class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></label>
+<button class="tg" id="tg" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap foot"><a class="logo" href="#home">Ink &amp; Insight</a><span>© 2026 Ink &amp; Insight. Independent writing portfolio.</span></div></footer>
+<script>
+const ME={name:"Hana Rahmaya Zahra",short:"I’m an aspiring journalist who writes about news from India and the world. I check every fact against reliable sources before I publish.",why:"I follow Indian and global news closely, and I want to learn how a newsroom turns trending stories into clear, accurate reports.",how:"I use AI tools for early research, then verify each claim with named sources and write and edit the final article myself.",email:"hanazahrahma@gmail.com",instagram:"@tniyaayuu_",
+bio:"I’m an aspiring writer and journalist with a strong interest in news from India and around the world. I research trending stories, verify them against reliable sources, and write them clearly. I use AI tools for early research, then check every fact and write the final piece myself."};
+const ARTICLES=[
+{id:"article-1",cat:"Business",title:"RBI Raises Repo Rate by 50 bps to 6%: What It Means for Your Loans",date:"2026-12-13",read:3,color:["#27407f","#14264f"],
+body:["The Reserve Bank of India (RBI) has raised its policy repo rate by 50 basis points (bps) to 6.00%, following its Monetary Policy Committee (MPC) meeting held from December 2 to 4, 2026. Announced on December 4 under Governor Sanjay Malhotra, the decision aims to contain rising inflation and maintain price stability. While the move is intended to protect the broader economy, it could also affect household borrowing costs, particularly for people with floating-rate home and personal loans.","## Why Did the RBI Hike Rates Now?","The decision comes amid growing inflationary pressures alongside strong economic activity. According to the RBI, India’s consumer price index (CPI) inflation increased from 5.5% in September to 6.1% in October 2026, exceeding the central bank’s upper tolerance limit of 6%.","The RBI projects inflation at 6.3% in the third quarter (Q3) of the 2026–27 financial year, before gradually moderating. Food prices, particularly cereals and pulses, have contributed to these pressures, while core inflation has also increased.","At the same time, India’s economy remains resilient. Real GDP grew by 7.9% in Q2 2026–27, while the RBI projects full-year economic growth at 7.5%. This combination of persistent inflation and strong economic activity prompted policymakers to raise borrowing costs to help control price pressures.","## How the Hike Affects Your Home and Personal Loans","The impact largely depends on whether your loan carries a floating or fixed interest rate.","Floating-rate loans are linked to a benchmark that can change over time. When a loan is linked to an external benchmark such as the RBI repo rate, an increase may eventually translate into higher borrowing costs, depending on the lender’s reset schedule and applicable spread.","Fixed-rate loans, on the other hand, generally maintain the agreed interest rate throughout the contracted fixed period. Therefore, borrowers with fixed-rate arrangements are typically less exposed to immediate policy rate changes.","Consider a home loan of ₹50 lakh over 20 years. At an illustrative interest rate of 8.5%, the monthly Equated Monthly Instalment (EMI) would be approximately ₹43,391. If the lending rate increased to 9%, the EMI would rise to around ₹44,986.","Although this is a simplified example, it demonstrates how even a small interest rate adjustment can affect monthly household budgets.","## What About Fixed Deposits and Future Rate Hikes?","The higher repo rate could also influence fixed deposit (FD) interest rates. Banks may adjust deposit rates depending on their funding requirements, liquidity conditions and competition for deposits.","However, FD rates do not automatically increase whenever the RBI raises the repo rate. Each bank determines its own deposit offerings, so customers should compare available rates and terms before investing.","Looking ahead, further rate increases remain uncertain. The RBI has stated that the pace and duration of monetary tightening will depend on incoming economic data, particularly inflation and growth developments.","## Smart Moves for Borrowers Right Now","With borrowing costs potentially changing, borrowers can consider three practical steps:","1. Consider partial prepayment: If financially comfortable, making additional principal payments may reduce the outstanding loan balance and overall interest burden. Check applicable charges first.","2. Review EMI versus loan tenure: Ask your lender whether a higher EMI or an extended repayment period would better suit your monthly budget.","3. Compare interest rates across banks: Review competing loan offers, processing fees and switching conditions before considering refinancing.","Ultimately, the RBI’s decision highlights the importance of understanding how monetary policy affects personal finances. Staying informed and reviewing loan agreements can help borrowers make better financial decisions."],sources:["Reserve Bank of India, Monetary Policy Statement 2026–27: Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release, December 4, 2026), rbi.org.in","The EMI figures are the author’s own calculation using the standard EMI formula and an illustrative interest rate."]},
+{id:"article-2",cat:"World",title:"The Fed Raises Interest Rates by 25 Basis Points: 4 Ways It Could Affect Your Savings, Loans, and Investments",date:"2026-12-13",read:3,color:["#b3151c","#6e0d12"],
+body:["The US Federal Reserve has raised its benchmark interest rate by 25 basis points, bringing the federal funds rate target range to 4.00%–4.25%. Announced on December 9, 2026, by the Federal Open Market Committee (FOMC), the decision was unanimous and is the Fed’s second rate increase this year. It reflects the central bank’s efforts to bring inflation back towards its 2% target while supporting a stable economy. Fed officials’ median projection also points to further tightening, with the rate expected to reach 4.6% by the end of 2027. The move could influence borrowing costs, savings returns, and investment decisions across the financial system.","Although the effects may not be immediate, households and investors could experience changes as financial institutions respond to the latest policy adjustment. Here are four ways the rate hike could affect your finances.","## 1. Savings Accounts Could Offer Better Returns","Higher interest rates can create opportunities for savers. When borrowing becomes more expensive, banks may also increase the interest they offer on savings accounts and other deposit products to attract funds.","However, these changes are not automatic. Banks determine their deposit rates based on funding needs, competition, and broader market conditions. For example, FDIC data showed that the national average savings deposit rate stood at 0.39% in the FDIC’s November 2026 release. Whether banks increase these rates following the latest Fed decision will depend on how they respond to changing financial conditions.","Savers may benefit from comparing interest rates across financial institutions, particularly when considering high-yield savings accounts and certificates of deposit (CDs).","## 2. Loans and Borrowing Costs Could Increase","A higher federal funds rate can put upward pressure on borrowing costs throughout the economy. Banks and other lenders may adjust their interest rates on certain loans, making borrowing more expensive for consumers.","People with variable-rate loans may be more exposed to these changes because their interest rates can adjust according to market benchmarks and loan agreements. By contrast, borrowers with fixed-rate mortgages generally keep the same contractual interest rate throughout the agreed fixed period.","Credit card rates and other consumer borrowing costs may also respond to broader interest rate movements, although the timing and extent of any adjustment depend on individual lenders. For borrowers, reviewing loan terms and maintaining a manageable monthly budget can help reduce financial pressure.","## 3. Bond Investments May Face Price Pressure","Rising interest rates can create challenges for investors holding existing fixed-rate bonds. According to the US Securities and Exchange Commission (SEC), bond prices generally move in the opposite direction to market interest rates. When interest rates rise, newly issued bonds may offer more attractive returns, making older bonds with lower fixed interest payments less appealing.","For example, an investor holding a bond with a 3% coupon may find it less attractive when newly issued bonds offer higher yields. As a result, the market value of the existing bond could decline. However, investors who hold bonds until maturity generally receive the agreed principal repayment, assuming the issuer meets its obligations. Understanding interest rate risk is therefore important when managing a fixed-income portfolio.","## 4. Stock Markets and Investment Decisions Could Shift","Higher interest rates can also influence stock market performance, although the relationship is not always straightforward. When borrowing becomes more expensive, businesses may face higher financing costs, potentially affecting expansion plans, profitability, and investment decisions.","Companies that depend heavily on borrowing may experience greater pressure, while investors may reassess stock valuations as safer interest-bearing assets become more attractive. However, market reactions depend on several factors, including corporate earnings, economic growth, inflation expectations, and investor sentiment.","Rather than making sudden investment decisions based solely on a rate announcement, investors should consider their financial goals, risk tolerance, and long-term strategy.","## What It Means for India","The Fed’s decisions also matter beyond the United States. In its December 4 policy statement, the Reserve Bank of India (RBI) noted that the US dollar had appreciated sharply, supported by elevated yields and hawkish commentary from the Federal Reserve, and that most advanced-economy central banks remained in tightening mode.","A stronger dollar can make imports, overseas education and foreign travel more expensive for Indian consumers, depending on how the rupee moves. The RBI also observed that global financial conditions had tightened on expectations of rate hikes, in the same statement in which it raised India’s repo rate by 50 basis points to 6.00%.","## What Should You Do Next?","The Federal Reserve’s latest rate increase highlights how monetary policy can influence everyday financial decisions. From savings accounts to loans and investment portfolios, the effects may develop over time rather than appear immediately. For consumers, the practical approach is to review borrowing costs, compare savings options, and understand the risks associated with existing investments.","The Fed’s next policy decision is due on January 27, 2027, at the end of its January 26–27 meeting, according to the central bank’s tentative calendar. Until then, savers and borrowers can watch how banks adjust their deposit and loan rates."],sources:["Federal Reserve, Federal Reserve issues FOMC statement, December 9, 2026, federalreserve.gov","Federal Reserve, FOMC projections materials, December 9, 2026, federalreserve.gov","Federal Reserve, FOMC meeting calendar (tentative schedule for 2027, revised November 12, 2026), federalreserve.gov","Federal Reserve, Monetary Policy Explained, federalreserve.gov","Reserve Bank of India, Monetary Policy Statement 2026–27: Resolution of the Monetary Policy Committee, December 2 to 4, 2026, rbi.org.in","Federal Deposit Insurance Corporation (FDIC), National Rates and Rate Caps: Savings, November 2026 release, fdic.gov","U.S. Securities and Exchange Commission (SEC), investor.gov"]},
+{id:"article-3",cat:"Technology",title:"Replace with your technology story",date:"2026-12-08",read:4,color:["#1f6f78","#14264f"],
+body:["Write your article here.","Explain technical terms in plain language."],sources:["Source name, article title, date"]},
+{id:"article-4",cat:"Business",title:"Replace with your business story",date:"2026-12-05",read:5,color:["#5a3b86","#14264f"],
+body:["Write your article here."],sources:["Source name, article title, date"]},
+{id:"article-5",cat:"Environment",title:"2026’s Climate Extremes: Record Heat in France and India’s Weakest Monsoon Since 2015",date:"2026-12-13",read:3,color:["#2e7d4f","#14264f"],
+body:["From record-breaking temperatures in France to an unusually weak monsoon in India, 2026 has highlighted the growing challenges of extreme weather. While the two countries experienced different climate conditions, both events raise concerns about environmental stability, agricultural production, and the economic consequences of a warming planet.","## France Records Its Hottest Year Since 1900","According to Météo-France’s climate assessment published on December 3, 2026, France recorded an estimated average temperature of 15.0°C, making 2026 the hottest year since national records began in 1900. This was approximately 0.5°C above the previous record set in 2022.","The country also experienced its hottest spring and summer on record. Three prolonged heatwaves during the summer, combined with limited rainfall and dry vegetation, created particularly dangerous conditions for wildfires.","According to Météo-France, citing the National Forestry Office (ONF), more than 100,700 hectares of vegetation were affected by fires in 2026. The ONF described this as the largest burned area in about 50 years.","The temperature anomaly was also estimated at 3.3°C above the 1850–1900 pre-industrial average, although this figure remains provisional.","## A Global Climate Warning","France’s record-breaking heat occurred against a broader backdrop of rising global temperatures.","The Copernicus Climate Change Service reported that November 2026 was the warmest November in its dataset, with global temperatures reaching 2.05°C above the estimated pre-industrial average for the month.","Based on data from January to November, 2026 ranked as the second-warmest year on record. Its annual average is also virtually certain to exceed 1.5°C above pre-industrial levels, according to Copernicus projections.","These findings highlight how individual national records fit into a wider pattern of global warming, although regional weather conditions can vary considerably.","## India’s Weakest Monsoon Since 2015","Meanwhile, India faced a different climate challenge. The India Meteorological Department (IMD) reported that the 2026 southwest monsoon delivered rainfall equivalent to approximately 87% of its Long Period Average (LPA), making it the weakest season since 2015.","The rainfall deficit affected agricultural regions unevenly, with southern India and eastern and northeastern regions experiencing particularly significant shortfalls.","The monsoon plays a crucial role in India’s agricultural system, supplying water for crops and supporting rural livelihoods. Below-average rainfall can therefore increase pressure on irrigation resources and agricultural production.","## How Climate Extremes Could Affect India’s Economy","The consequences extend beyond weather conditions. In its December 4 monetary policy statement, the Reserve Bank of India (RBI) warned that low reservoir levels and higher temperatures associated with a strong El Niño could adversely affect rabi crop production and rural demand.","The central bank also noted that food prices, including cereals and pulses, had increased as prevailing El Niño conditions continued to affect farm productivity.","This creates a potential connection between climate conditions, agricultural supply, food prices, and inflation. However, these outcomes also depend on other economic and environmental factors.","## What Should Be Monitored Next?","As 2026 draws to a close, agricultural production, reservoir levels, and food inflation will remain important indicators to watch in India.","The experiences of France and India demonstrate that climate extremes can affect countries in different ways, from devastating wildfires to rainfall shortages. Understanding these developments is essential not only for environmental awareness but also for assessing their wider social and economic implications."],sources:["Météo-France, 2026 est l’année la plus chaude jamais enregistrée en France (annual climate assessment, December 3, 2026), meteofrance.com","India Meteorological Department (IMD), 2026 southwest monsoon season summary (press release, September 30, 2026)","Copernicus Climate Change Service, Surface air temperature for November 2026 (climate bulletin, December 2026), climate.copernicus.eu","Reserve Bank of India, Monetary Policy Statement 2026–27: Resolution of the Monetary Policy Committee, December 2 to 4, 2026, rbi.org.in"]},
+{id:"article-6",cat:"India",title:"Replace with your in-depth feature",date:"2026-11-28",read:8,color:["#c76a12","#6e0d12"],
+body:["Write your article here."],sources:["Source name, article title, date"]}
+];
+const CATS=["India","World","Technology","Business","Environment"];
+const $=s=>document.querySelector(s),app=$("#app");
+let cat=null,query="";
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sorted=()=>ARTICLES.filter(a=>!a.title.startsWith("Replace")).sort((a,b)=>b.date.localeCompare(a.date));
+const ex=a=>{const p=a.body[0];return p.length>230?p.slice(0,p.lastIndexOf(" ",230))+"…":p};
+const row=a=>`<a class="row" href="#${a.id}"><span class="cat">${esc(a.cat)}</span><h3>${esc(a.title)}</h3><span class="t">${fmt(a.date)}<br>${a.read} min read</span></a>`;
+const live=()=>CATS.filter(c=>sorted().some(a=>a.cat===c));
+function home(){
+const s=sorted(),f=s[0];
+app.innerHTML=`<div class="wrap"><section class="lead"><div><span class="mark"></span><a href="#${f.id}"><h1>${esc(f.title)}</h1></a><p class="deck">${esc(ex(f))}</p><div class="by">By ${esc(ME.name)}, ${fmt(f.date)}, ${f.read} min read</div><a class="go" href="#${f.id}">Read the article</a></div>
+<aside class="also"><h2>Also published</h2>${s.slice(1,3).map(a=>`<a href="#${a.id}"><span class="cat">${esc(a.cat)}</span><h3>${esc(a.title)}</h3></a>`).join("")}</aside></section>
+<section class="blk"><h2>Latest articles</h2>${s.map(row).join("")}</section>
+<section class="blk"><h2>Browse by topic</h2><div class="topics">${live().map(c=>{const n=s.filter(a=>a.cat===c).length;return `<button data-cat="${c}">${c}<small>${n}</small></button>`}).join("")}</div></section>
+<section class="about-band"><h2>About the writer</h2><div><p>${esc(ME.short)}</p><a class="more" href="#about">Read more about me</a></div></section></div>
+<section class="contact"><div class="wrap"><h2>Let’s work together</h2><a href="mailto:${ME.email}">${esc(ME.email)}</a></div></section>`;
+app.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;location.hash="articles"});
+}
+function list(){
+const items=sorted().filter(a=>(!cat||a.cat===cat)&&(a.title+a.cat).toLowerCase().includes(query.toLowerCase()));
+app.innerHTML=`<div class="wrap page"><h1>${cat?esc(cat):"All articles"}</h1><div class="topics">${["All",...live()].map(c=>`<button class="chip${(cat||"All")===c?" on":""}" data-c="${c}">${c}</button>`).join("")}</div>${items.length?items.map(row).join(""):'<p class="empty">No articles match your search. Try a different word or choose All.</p>'}</div>`;
+app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.c==="All"?null:b.dataset.c;list()});
+}
+function article(a){
+app.innerHTML=`<div class="wrap"><article class="art"><button class="back" onclick="history.back()">Back</button><h1>${esc(a.title)}</h1><div class="by"><span class="cat">${esc(a.cat)}</span>&nbsp;&nbsp;By ${esc(ME.name)}, ${fmt(a.date)}, ${a.read} min read</div>${a.body.map(p=>p.startsWith("## ")?`<h2>${esc(p.slice(3))}</h2>`:`<p>${esc(p)}</p>`).join("")}<div class="src"><b>Sources</b><ul>${a.sources.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div></article></div>
+<div class="wrap"><section class="blk"><h2>Read next</h2>${sorted().filter(x=>x.id!==a.id).slice(0,3).map(row).join("")}</section></div>`;
+}
+function about(){
+app.innerHTML=`<div class="wrap"><article class="art"><h1>About me</h1><p>${esc(ME.bio)}</p><h2>Why Human Online</h2><p>${esc(ME.why)}</p><h2>How I work</h2><p>${esc(ME.how)}</p><h2>Contact</h2><p>Email: <a class="more" href="mailto:${ME.email}">${esc(ME.email)}</a><br>Instagram: ${esc(ME.instagram)}</p></article></div>`;
+}
+function route(){
+const h=location.hash.slice(1)||"home",a=ARTICLES.find(x=>x.id===h);
+document.querySelectorAll("#nav a").forEach(l=>l.classList.toggle("on",l.dataset.v===(a?"articles":h)));
+if(a)article(a);else if(h==="articles")list();else if(h==="about")about();else home();
+window.scrollTo(0,0);
+}
+$("#q").oninput=e=>{query=e.target.value;if(location.hash!=="#articles")location.hash="articles";else list()};
+let dk=matchMedia("(prefers-color-scheme:dark)").matches;
+const lab=()=>$("#tg").setAttribute("aria-checked",dk);lab();
+$("#tg").onclick=()=>{dk=!dk;document.documentElement.dataset.theme=dk?"dark":"light";lab()};
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
